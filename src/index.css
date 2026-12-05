@@ -823,7 +823,7 @@ html {
   --page-fg: #fff3df;
   --paper: #302b24;
   --sky: #34372b;
-  --blue: #936a47;
+  --blue: #805a3b;
   --accent: #bd624d;
   --teal: #84a878;
   --green: #adc678;
@@ -2258,5 +2258,67 @@ main {
 :root[data-theme='dark'] .hero-art .bubble::after {
   border-right-color: #51483d;
   border-bottom-color: #51483d;
+}
+
+:root[data-theme='dark'] .site-header,
+:root[data-theme='dark'] .section--accent {
+  border-color: #51483d;
+  background: var(--accent-ink);
+}
+
+:root[data-theme='dark'] .nav-list--open {
+  border-color: #51483d;
+  background: var(--accent-ink);
+}
+
+:root[data-theme='dark'] .site-section .title,
+:root[data-theme='dark'] .site-section .text-primary,
+:root[data-theme='dark'] .site-section .text-primary-light,
+:root[data-theme='dark'] .site-section .text-accent,
+:root[data-theme='dark'] .site-section .skill-category-title,
+:root[data-theme='dark'] .site-section .stat-value,
+:root[data-theme='dark'] .site-section .project-highlights li > span {
+  color: var(--page-fg);
+}
+
+:root[data-theme='dark'] .tags li {
+  border-color: #51483d;
+  background: var(--card-bg);
+  color: var(--page-fg);
+}
+
+:root[data-theme='dark'] .hero-lead,
+:root[data-theme='dark'] .hero-lead .text-primary-light,
+:root[data-theme='dark'] .hero-lead .text-accent,
+:root[data-theme='dark'] .hero-title-mark,
+:root[data-theme='dark'] .hero-never {
+  color: var(--page-fg);
+}
+
+:root[data-theme='dark'] .skip,
+:root[data-theme='dark'] .btn:not(.btn--white),
+:root[data-theme='dark'] .site-section form button[type='submit'],
+:root[data-theme='dark'] .site-footer .footer-top-button {
+  border-color: #51483d;
+  background: var(--accent-ink);
+  box-shadow: 4px 4px 0 #17130f;
+  color: var(--page-fg);
+}
+
+:root[data-theme='dark'] .btn--white {
+  border-color: #51483d;
+  background: var(--card-bg);
+  box-shadow: 4px 4px 0 #17130f;
+  color: var(--page-fg);
+}
+
+:root[data-theme='dark'] .social:hover,
+:root[data-theme='dark'] .site-footer .footer-top-button:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .site-footer {
+  color: var(--page-fg);
 }
 
