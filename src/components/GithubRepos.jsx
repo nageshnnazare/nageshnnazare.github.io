@@ -56,7 +56,7 @@ export default function GithubRepos() {
   }, [selectedCategory, searchQuery])
 
   return (
-    <SectionWrapper id="repos" title="Tutorials & Knowledge Base">
+    <SectionWrapper id="repos" title="Git Repos">
       {/* Collapsed / Toggle Trigger Banner */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -91,7 +91,7 @@ export default function GithubRepos() {
             aria-expanded={isOpen}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="cursor-pointer px-6 py-3.5 rounded-full font-medium text-sm flex items-center gap-2.5 glass-button transition-colors duration-300 shrink-0"
+            className="btn btn--lg cursor-pointer knowledge-base-button"
           >
             {isOpen ? (
               <>
@@ -249,7 +249,7 @@ export default function GithubRepos() {
                   }}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className="cursor-pointer inline-flex items-center gap-2 px-6 py-2.5 rounded-full glass-button text-xs font-medium transition-colors duration-300"
+                  className="btn cursor-pointer knowledge-base-collapse"
                 >
                   <ChevronUp size={16} />
                   <span>Collapse Section</span>

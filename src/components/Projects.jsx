@@ -1,15 +1,38 @@
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
-import { ExternalLink } from 'lucide-react'
+import { Bug, Code2, ExternalLink, Flame, TerminalSquare } from 'lucide-react'
 import { GithubIcon } from './Icons'
 
 const projects = [
   {
+    title: 'Scorch',
+    tech: ['C++20', 'CMake', 'Autograd', 'Neural Networks'],
+    description:
+      'A lightweight C++20 tensor library with PyTorch-style operations and dynamic reverse-mode automatic differentiation.',
+    highlights: [
+      'Dynamic reverse-mode autograd with tensor->backward()',
+      'PyTorch-style neural-network layers and optimizers',
+      'N-dimensional strided tensors, views, and matrix operations',
+    ],
+    github: 'https://github.com/nageshnnazare/scorch',
+    art: Flame,
+    isContribution: false,
+  },
+  {
+    title: 'cynide',
+    tech: ['C++', 'LLVM'],
+    description:
+      'An ahead-of-time compiler for Python-like cynide, with custom lexing, parsing, semantic analysis, and LLVM code generation.',
+    github: 'https://github.com/nageshnnazare/cynide',
+    isContribution: false,
+    art: TerminalSquare,
+  },
+  {
     title: 'Gzip Text Classifier (k-NN + NCD)',
     tech: ['C++17', 'zlib', 'k-NN', 'Python', 'GitHub Actions'],
     description:
-      'Ultralightweight, parameter-free text classifier using DEFLATE compression and Normalized Compression Distance, after Jiang et al. 2022 ("Less is More").',
+      'A training-free classifier using DEFLATE compression and normalized compression distance to compare text documents.',
     highlights: [
       'Raw-DEFLATE streams + empty-string calibration for accurate short-text distances',
       'Multi-threaded C++17 evaluation across all cores',
@@ -17,61 +40,56 @@ const projects = [
     ],
     github: 'https://github.com/nageshnnazare/gzip-knn-classifier',
     demo: 'https://nageshnnazare.github.io/gzip-knn-classifier/',
+    art: Code2,
     isContribution: false,
   },
   {
     title: 'LLVM Debugger (lldb)',
     tech: ['C++', 'LLVM'],
     description:
-      'Designed and integrated a dedicated console pane in the LLDB (LLVM) debugger, enabling real-time capture and logging of stdout/stderr streams for improved visibility.',
+      'Added a dedicated LLDB console pane to capture and log stdout and stderr in real time, improving debugging visibility.',
     github: 'https://github.com/llvm/llvm-project/pull/177160',
     isContribution: true,
-  },
-  {
-    title: 'cynide',
-    tech: ['C++', 'LLVM'],
-    description:
-      'Designed and developed cylang, an ahead-of-time (AoT) compiler for cynide, a language with Python-like syntax. Implemented the full pipeline: custom lexer, parser, semantic analyzer, and an LLVM-based code generation backend.',
-    github: 'https://github.com/nageshnnazare/cynide',
-    isContribution: false,
+    art: Bug,
   },
 ]
 
 export default function Projects() {
   return (
     <SectionWrapper id="projects" title="Projects & Open Source">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="bento project-bento">
         {projects.map((project, idx) => (
           <motion.div
             key={project.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className={`project-card project-card--${idx + 1}`}
+            initial={{ opacity: 0, y: 28, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
+            transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.2, 0.9, 0.3, 1.25] }}
           >
-            <TiltCard className="h-full rounded-3xl" tiltIntensity={15} glare>
-              <div className="group relative p-6 rounded-3xl card hover:border-primary/30 transition-all duration-300 h-full flex flex-col">
-                <div className="flex items-start justify-between mb-3">
+            <TiltCard className="project-tilt" tiltIntensity={0}>
+              <article className="group card project-surface">
+                <div className="card-top">
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-primary-light transition-colors">
+                    <h3 className="card-title">
                       {project.title}
                     </h3>
                     {project.isContribution && (
-                      <span className="inline-block mt-1 text-xs font-mono px-2 py-0.5 rounded-full card-subtle text-emerald-400">
+                      <span className="sticker">
                         Open Source
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="project-links">
                     {project.demo && (
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} — live demo`}
-                        className="p-2 rounded-lg text-gray-500 hover:text-white hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                        className="btn btn--white project-link"
                       >
-                        <ExternalLink size={18} />
+                        <ExternalLink size={17} /> Demo
                       </a>
                     )}
                     <a
@@ -79,41 +97,42 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} — source on GitHub`}
-                      className="p-2 rounded-lg text-gray-500 hover:text-white hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                      className="btn project-link"
                     >
-                      <GithubIcon size={18} />
+                      <GithubIcon size={17} /> GitHub
                     </a>
                   </div>
                 </div>
 
-                <p className="text-sm text-gray-400 leading-relaxed">{project.description}</p>
-
-                {project.highlights && (
-                  <ul className="mt-3 space-y-1.5">
-                    {project.highlights.map((h) => (
-                      <li key={h} className="flex gap-2 text-xs text-gray-400 leading-relaxed">
-                        <span className="text-primary-light mt-0.5">▹</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-white/[0.06]">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs font-mono px-2 py-0.5 rounded-full card-subtle text-primary-light"
-                    >
-                      {t}
-                    </span>
-                  ))}
+                <div className={`project-art project-art--${idx + 1}`} aria-hidden="true">
+                  <ArtIcon project={project} />
                 </div>
-              </div>
+
+                <div className="card-body">
+                  <p>{project.description}</p>
+
+                  {project.highlights && (
+                    <ul className="project-highlights">
+                      {project.highlights.map((h) => (
+                        <li key={h}><span aria-hidden="true">▹</span>{h}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <ul className="tags" aria-label="Technologies">
+                    {project.tech.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </div>
+              </article>
             </TiltCard>
           </motion.div>
         ))}
       </div>
     </SectionWrapper>
   )
+}
+
+function ArtIcon({ project }) {
+  const Icon = project.art
+  return <Icon size={64} strokeWidth={1.6} />
 }

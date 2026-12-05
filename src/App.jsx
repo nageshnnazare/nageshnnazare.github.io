@@ -10,10 +10,9 @@ import GithubRepos from './components/GithubRepos'
 import Publications from './components/Publications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import LiquidGlass from './components/LiquidGlass'
 import ScrollProgress from './components/ScrollProgress'
 
-const SECTION_IDS = ['about', 'awards', 'skills', 'projects', 'repos', 'publications', 'contact']
+const SECTION_IDS = ['about', 'awards', 'skills', 'certifications', 'projects', 'repos', 'publications', 'contact']
 
 function App() {
   const [scrollY, setScrollY] = useState(0)
@@ -46,10 +45,10 @@ function App() {
 
   return (
     <div className="relative min-h-screen">
+      <a href="#main" className="skip">Skip to content</a>
       <ScrollProgress />
-      <LiquidGlass />
       <Navbar scrollY={scrollY} activeId={activeId} />
-      <main>
+      <main id="main" tabIndex="-1">
         <Hero />
         <About />
         <Awards />

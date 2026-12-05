@@ -1,30 +1,43 @@
 import { motion } from 'framer-motion'
 
-export default function SectionWrapper({ id, title, children, className = '' }) {
+export default function SectionWrapper({ id, title, children, className = '', titleId, titleClassName = '' }) {
+  const tone = id === 'about' ? 'section--accent' : id === 'contact' ? 'section--blue' : 'section--paper'
+  const resolvedTitleId = titleId || `${id}-heading`
+
   return (
-    <section id={id} className={`relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 ${className}`}>
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section id={id} aria-labelledby={resolvedTitleId} className={`site-section ${tone} ${className}`}>
+      {id === 'contact' && (
+        <svg className="waves contact-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+          <path fill="#e99a68" d="M0 0H1440V470C1210 510 1010 430 760 460S280 510 0 470Z" />
+          <path fill="#df895d" d="M0 0H1440V330C1210 368 1010 300 760 330S280 376 0 340Z" />
+          <path fill="#d77b55" d="M0 0H1440V190C1210 226 1010 164 760 190S280 232 0 200Z" />
+        </svg>
+      )}
+      <div className="wrap section-inner">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 28, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
+          transition={{ duration: 0.6, ease: [0.2, 0.9, 0.3, 1.25] }}
+          className="section-head"
         >
           <div className="flex items-center gap-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-              <span className="bg-gradient-to-r from-primary-light to-accent text-transparent bg-clip-text">
+            <h2
+              id={resolvedTitleId}
+              className={['title', 'title--section', 'section-title', titleClassName].filter(Boolean).join(' ')}
+            >
+              <span className="section-title-text">
                 {title}
               </span>
             </h2>
-            <div className="flex-1 h-px bg-gradient-to-r from-primary/40 to-transparent" />
+            <div className="section-title-rule" />
           </div>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="h-0.5 w-24 mt-2 bg-gradient-to-r from-primary via-accent to-transparent rounded-full origin-left"
+            className="section-title-underline"
           />
         </motion.div>
         {children}

@@ -53,7 +53,7 @@ const timeline = [
 export default function About() {
   return (
     <SectionWrapper id="about" title="About">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+      <div className="about-grid">
         <Terminal3D />
 
         <motion.div
@@ -61,23 +61,24 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="space-y-5"
+          className="card about-card"
         >
+          <h2 className="title title--section">About</h2>
           <p className="text-lg text-gray-200 leading-relaxed">
             I build and optimize <span className="text-primary-light font-semibold">high-performance systems software</span> at
             scale — from compiler internals to real-time embedded control.
           </p>
-          <p className="text-gray-400 leading-relaxed">
+          <p className="text-gray-400 leading-relaxed about-summary">
             R&D Software Engineer with 8 years of experience in low-level systems programming,
             high-performance computing, and hardware-software co-design. Currently at Synopsys,
             working on Design Compiler & Fusion Compiler.
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[
-              { value: '8+', label: 'Years Experience', color: 'from-indigo-400 to-purple-400' },
-              { value: '50+', label: 'Customer Escalations', color: 'from-cyan-400 to-blue-400' },
-              { value: '5', label: 'Papers Published', color: 'from-emerald-400 to-teal-400' },
-              { value: '20+', label: 'Features Shipped', color: 'from-orange-400 to-rose-400' },
+              { value: '8+', label: 'Years Experience' },
+              { value: '50+', label: 'Customer Escalations' },
+              { value: '5', label: 'Papers Published' },
+              { value: '20+', label: 'Features Shipped' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -87,9 +88,7 @@ export default function About() {
                 transition={{ delay: 0.4 + i * 0.1, type: 'spring' }}
                 className="text-center p-4 rounded-2xl card"
               >
-                <div className={`text-2xl font-black bg-gradient-to-r ${stat.color} text-transparent bg-clip-text`}>
-                  {stat.value}
-                </div>
+                <div className="stat-value">{stat.value}</div>
                 <div className="text-[10px] text-gray-500 mt-0.5">{stat.label}</div>
               </motion.div>
             ))}
@@ -99,7 +98,7 @@ export default function About() {
 
       {/* Timeline */}
       <div className="relative mt-16">
-        <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-transparent rounded-full" />
+        <div className="timeline-rail absolute left-4 md:left-8 top-0 bottom-0 w-0.5 rounded-full" />
 
         <div className="space-y-8">
           {timeline.map((exp, idx) => (
@@ -116,7 +115,7 @@ export default function About() {
               </div>
 
               <TiltCard className="rounded-3xl" tiltIntensity={5} glare>
-                <div className="p-5 sm:p-6 rounded-3xl card-strong group">
+                <div className="p-5 sm:p-6 rounded-3xl card-strong group experience-entry">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                     <div>
                       <h3 className="text-lg font-bold text-white">{exp.company}</h3>

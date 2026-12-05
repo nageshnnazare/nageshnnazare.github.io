@@ -1,85 +1,90 @@
 import { motion } from 'framer-motion'
 import { GraduationCap, ChevronDown } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './Icons'
-import ParticleBackground from './ParticleBackground'
+import { DiscordIcon, GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 overflow-hidden">
-      <ParticleBackground />
+    <section className="hero-section" id="top" aria-labelledby="hero-title">
+      <svg className="waves" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
+        <path fill="#e99a68" d="M0 0H1440V575C1210 620 1010 530 760 566S280 626 0 580Z" />
+        <path fill="#df895d" d="M0 0H1440V405C1210 450 1010 372 760 408S280 466 0 420Z" />
+        <path fill="#d77b55" d="M0 0H1440V238C1210 280 1010 208 760 240S280 296 0 252Z" />
+      </svg>
 
-      <div className="text-center z-10 w-full max-w-4xl mx-auto">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="title title--hero hero-title"
+            id="hero-title"
+          >
+            <span className="hero-greeting">Hi, I&rsquo;m</span>
+            <span className="hero-name">Nagesh<span className="hero-title-mark">!</span></span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="lead hero-lead"
+          >
+            I make software run <span className="text-primary-light font-medium">faster</span>, scale <span className="text-accent font-medium">harder</span>, and crash <span className="hero-never">never</span>.
+          </motion.p>
+
+          <div className="cta-row">
+            <a className="btn btn--lg" href="#projects">Explore projects <ChevronDown aria-hidden="true" /></a>
+            <a className="btn btn--lg btn--white" href="#contact">Get in touch</a>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.7 }}
+            className="hero-socials"
+            aria-label="Social profiles"
+          >
+            {[
+              { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
+              { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
+              { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
+              { icon: DiscordIcon, href: 'https://discord.com/users/876502292604518480', label: 'Discord' },
+            ].map(({ icon: Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social"
+                aria-label={label}
+              >
+                <Icon size={20} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </motion.div>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          initial={{ opacity: 0, scale: 0.92, rotate: 2 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ delay: 0.15, duration: 0.9, ease: 'easeOut' }}
+          className="hero-art"
         >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight drop-shadow-2xl">
-            <span className="bg-gradient-to-r from-white via-primary-light to-accent text-transparent bg-clip-text">
-              Nagesh N Nazare
-            </span>
-          </h1>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light drop-shadow-lg px-4"
-        >
-          I make software run <span className="text-primary-light font-medium">faster</span>, scale <span className="text-accent font-medium">harder</span>, and crash <span className="text-emerald-400 font-medium">never</span>.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-3 text-xs sm:text-sm md:text-base text-gray-500 font-mono"
-        >
-          8+ yrs deep in C/C++ &middot; performance &middot; compilers &middot; embedded systems
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-10 flex items-center justify-center gap-3 sm:gap-4 flex-wrap"
-        >
-          {[
-            { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
-            { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
-            { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
-          ].map(({ icon: Icon, href, label }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3.5 rounded-full glass-button transition-colors duration-300"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label={label}
-            >
-              <Icon size={22} />
-            </motion.a>
-          ))}
+          <p className="bubble">Works on my machine!</p>
+          <div className="mascot">
+            <img
+              src="/hero-mascot.png"
+              alt="Nagesh wearing headphones and programming at his laptop"
+              width="480"
+              height="480"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 hover:text-primary transition-colors z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-        >
-          <ChevronDown size={32} />
-        </motion.div>
-      </motion.a>
     </section>
   )
 }

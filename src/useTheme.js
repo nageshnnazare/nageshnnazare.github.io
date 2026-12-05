@@ -7,8 +7,8 @@ import { useSyncExternalStore } from 'react'
 const listeners = new Set()
 
 export function getTheme() {
-  if (typeof document === 'undefined') return 'dark'
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  if (typeof document === 'undefined') return 'light'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 export function setTheme(theme) {
@@ -20,7 +20,7 @@ export function setTheme(theme) {
     /* ignore private-mode storage errors */
   }
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', t === 'light' ? '#e9edfb' : '#050510')
+  if (meta) meta.setAttribute('content', t === 'light' ? '#efad73' : '#25221d')
   listeners.forEach((l) => l())
 }
 
@@ -34,5 +34,5 @@ function subscribe(cb) {
 }
 
 export function useTheme() {
-  return useSyncExternalStore(subscribe, getTheme, () => 'dark')
+  return useSyncExternalStore(subscribe, getTheme, () => 'light')
 }
