@@ -53,7 +53,7 @@ const timeline = [
 export default function About() {
   return (
     <SectionWrapper id="about" title="About">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+      <div className="about-grid">
         <Terminal3D />
 
         <motion.div
@@ -61,8 +61,9 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="space-y-5"
+          className="card about-card"
         >
+          <h2 className="title title--section">About</h2>
           <p className="text-lg text-gray-200 leading-relaxed">
             I build and optimize <span className="text-primary-light font-semibold">high-performance systems software</span> at
             scale — from compiler internals to real-time embedded control.

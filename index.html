@@ -16,9 +16,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="mask-icon" href="/favicon.svg" color="#d8f36a" />
+  <link rel="mask-icon" href="/favicon.svg" color="#dd755b" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#11140f" />
+  <meta name="theme-color" content="#efad73" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -55,26 +55,23 @@
       }
     </script>
 
-  <!-- Theme bootstrap: apply the saved mode + accent before paint to avoid a
-         flash. Dark is the default; the user can opt into light. -->
+  <!-- Theme bootstrap: apply the saved mode + accent before paint to avoid a flash. -->
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+        var t = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
         document.documentElement.dataset.theme = t
         var meta = document.querySelector('meta[name="theme-color"]')
-        if (meta) meta.setAttribute('content', t === 'light' ? '#f4f1e7' : '#11140f')
+        if (meta) meta.setAttribute('content', t === 'light' ? '#efad73' : '#25221d')
         var a = localStorage.getItem('accent')
         if (a) document.documentElement.dataset.accent = a
       } catch (e) { }
     })()
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&family=Google+Sans+Display:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" href="/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-mono-bold.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 
 <body>

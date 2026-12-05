@@ -3,15 +3,15 @@ import { Sun, Moon } from 'lucide-react'
 import { useTheme, toggleTheme } from '../useTheme'
 
 // Appearance controls: a light/dark mode switch plus an accent switcher. The
-// accent retints the lime/amber/sage/coral palette by setting a data-accent
+// accent retints the terracotta/amber/sage/lavender palette by setting a data-accent
 // attribute that overrides the Tailwind theme variables (see index.css); the
 // mode flips a data-theme attribute. Both are persisted and applied pre-paint
 // by a small bootstrap script in index.html.
 const ACCENTS = [
-  { id: 'indigo', color: '#d8f36a', label: 'Lime accent' },
-  { id: 'cyan', color: '#e8b95f', label: 'Amber accent' },
-  { id: 'emerald', color: '#a8cf8a', label: 'Sage accent' },
-  { id: 'violet', color: '#f49b78', label: 'Coral accent' },
+  { id: 'indigo', color: '#dd755b', label: 'Terracotta accent' },
+  { id: 'cyan', color: '#d9a14d', label: 'Amber accent' },
+  { id: 'emerald', color: '#779c69', label: 'Sage accent' },
+  { id: 'violet', color: '#b184b4', label: 'Lavender accent' },
 ]
 
 export default function ThemeToggle({ className = '' }) {
