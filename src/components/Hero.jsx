@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, ChevronDown } from 'lucide-react'
-import { GithubIcon } from './Icons'
+import { GraduationCap, ChevronDown, MessageCircle } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Hero() {
   return (
@@ -46,11 +46,11 @@ export default function Hero() {
             aria-label="Social profiles"
           >
             {[
-              { mascot: '/linkedin-mascot.png', href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
+              { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
               { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
               { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
-              { mascot: '/discord-mascot.png', href: 'https://discord.com/users/876502292604518480', label: 'Discord · ncubed.' },
-            ].map(({ icon: Icon, mascot, href, label }) => (
+              { icon: MessageCircle, href: 'https://discord.com/users/876502292604518480', label: 'Discord · ncubed.' },
+            ].map(({ icon: Icon, href, label }) => (
               <motion.a
                 key={label}
                 href={href}
@@ -61,11 +61,7 @@ export default function Hero() {
                 whileTap={{ y: 2 }}
                 aria-label={label}
               >
-                {mascot ? (
-                  <img className="social-mascot" src={mascot} alt="" width="32" height="32" />
-                ) : (
-                  <Icon size={20} />
-                )}
+                <Icon size={20} aria-hidden="true" />
                 <span>{label}</span>
               </motion.a>
             ))}
