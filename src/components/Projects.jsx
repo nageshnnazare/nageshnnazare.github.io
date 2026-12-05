@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
-import { Bug, Code2, ExternalLink, Flame, TerminalSquare } from 'lucide-react'
+import { Bug, Code2, Flame, TerminalSquare } from 'lucide-react'
 import { GithubIcon } from './Icons'
 
 const projects = [
@@ -39,7 +39,6 @@ const projects = [
       'Python F1 / precision-recall + confusion-matrix reporting, wired into CI',
     ],
     github: 'https://github.com/nageshnnazare/gzip-knn-classifier',
-    demo: 'https://nageshnnazare.github.io/gzip-knn-classifier/',
     art: Code2,
     isContribution: false,
   },
@@ -81,17 +80,6 @@ export default function Projects() {
                     )}
                   </div>
                   <div className="project-links">
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} — live demo`}
-                        className="btn btn--white project-link"
-                      >
-                        <ExternalLink size={17} /> Demo
-                      </a>
-                    )}
                     <a
                       href={project.github}
                       target="_blank"
