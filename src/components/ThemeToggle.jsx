@@ -9,9 +9,9 @@ import { useTheme, toggleTheme } from '../useTheme'
 // by a small bootstrap script in index.html.
 const ACCENTS = [
   { id: 'indigo', color: '#dd755b', label: 'Terracotta accent' },
-  { id: 'cyan', color: '#d9a14d', label: 'Amber accent' },
-  { id: 'emerald', color: '#779c69', label: 'Sage accent' },
-  { id: 'violet', color: '#b184b4', label: 'Lavender accent' },
+  { id: 'cyan', color: '#d49a3f', label: 'Amber accent' },
+  { id: 'emerald', color: '#789a64', label: 'Sage accent' },
+  { id: 'violet', color: '#a77ba9', label: 'Lavender accent' },
 ]
 
 export default function ThemeToggle({ className = '' }) {

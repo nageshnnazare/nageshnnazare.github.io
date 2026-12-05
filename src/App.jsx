@@ -12,7 +12,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 
-const SECTION_IDS = ['projects', 'about', 'awards', 'skills', 'certifications', 'repos', 'publications', 'contact']
+const SECTION_IDS = ['about', 'awards', 'skills', 'certifications', 'projects', 'repos', 'publications', 'contact']
 
 function App() {
   const [scrollY, setScrollY] = useState(0)
@@ -50,11 +50,11 @@ function App() {
       <Navbar scrollY={scrollY} activeId={activeId} />
       <main id="main" tabIndex="-1">
         <Hero />
-        <Projects />
         <About />
         <Awards />
         <Skills />
         <Certifications />
+        <Projects />
         <GithubRepos />
         <Publications />
         <Contact />

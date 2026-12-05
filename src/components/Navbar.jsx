@@ -5,11 +5,11 @@ import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
-  { name: 'Projects', href: '#projects', id: 'projects' },
   { name: 'About', href: '#about', id: 'about' },
   { name: 'Awards', href: '#awards', id: 'awards' },
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'Certifications', href: '#certifications', id: 'certifications' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
   { name: 'Tutorials', href: '#repos', id: 'repos' },
   { name: 'Publications', href: '#publications', id: 'publications' },
   { name: 'Contact', href: '#contact', id: 'contact', cta: true },

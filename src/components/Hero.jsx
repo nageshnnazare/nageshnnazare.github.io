@@ -73,7 +73,7 @@ export default function Hero() {
           transition={{ delay: 0.15, duration: 0.9, ease: 'easeOut' }}
           className="hero-art"
         >
-          <p className="bubble">Staff Engineer, R&amp;D</p>
+          <p className="bubble">Works on my machine!</p>
           <div className="mascot">
             <img
               src="/nagesh-mascot.png"

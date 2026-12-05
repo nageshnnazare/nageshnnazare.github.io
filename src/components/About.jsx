@@ -75,10 +75,10 @@ export default function About() {
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[
-              { value: '8+', label: 'Years Experience', color: 'from-lime-300 to-yellow-300' },
-              { value: '50+', label: 'Customer Escalations', color: 'from-orange-300 to-rose-300' },
-              { value: '5', label: 'Papers Published', color: 'from-emerald-300 to-lime-300' },
-              { value: '20+', label: 'Features Shipped', color: 'from-amber-300 to-orange-300' },
+              { value: '8+', label: 'Years Experience' },
+              { value: '50+', label: 'Customer Escalations' },
+              { value: '5', label: 'Papers Published' },
+              { value: '20+', label: 'Features Shipped' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -88,9 +88,7 @@ export default function About() {
                 transition={{ delay: 0.4 + i * 0.1, type: 'spring' }}
                 className="text-center p-4 rounded-2xl card"
               >
-                <div className={`text-2xl font-black bg-gradient-to-r ${stat.color} text-transparent bg-clip-text`}>
-                  {stat.value}
-                </div>
+                <div className="stat-value">{stat.value}</div>
                 <div className="text-[10px] text-gray-500 mt-0.5">{stat.label}</div>
               </motion.div>
             ))}

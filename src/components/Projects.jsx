@@ -1,10 +1,33 @@
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
-import { Bug, Code2, ExternalLink, TerminalSquare } from 'lucide-react'
+import { Bug, Code2, ExternalLink, Flame, TerminalSquare } from 'lucide-react'
 import { GithubIcon } from './Icons'
 
 const projects = [
+  {
+    title: 'Scorch',
+    tech: ['C++20', 'CMake', 'Autograd', 'Neural Networks'],
+    description:
+      'A lightweight, PyTorch-equivalent C++20 tensor library and dynamic automatic differentiation (autograd) engine.',
+    highlights: [
+      'Dynamic reverse-mode autograd with tensor->backward()',
+      'PyTorch-style neural-network layers and optimizers',
+      'N-dimensional strided tensors, views, and matrix operations',
+    ],
+    github: 'https://github.com/nageshnnazare/scorch',
+    art: Flame,
+    isContribution: false,
+  },
+  {
+    title: 'cynide',
+    tech: ['C++', 'LLVM'],
+    description:
+      'Designed and developed cylang, an ahead-of-time (AoT) compiler for cynide, a language with Python-like syntax. Implemented the full pipeline: custom lexer, parser, semantic analyzer, and an LLVM-based code generation backend.',
+    github: 'https://github.com/nageshnnazare/cynide',
+    isContribution: false,
+    art: TerminalSquare,
+  },
   {
     title: 'Gzip Text Classifier (k-NN + NCD)',
     tech: ['C++17', 'zlib', 'k-NN', 'Python', 'GitHub Actions'],
@@ -28,15 +51,6 @@ const projects = [
     github: 'https://github.com/llvm/llvm-project/pull/177160',
     isContribution: true,
     art: Bug,
-  },
-  {
-    title: 'cynide',
-    tech: ['C++', 'LLVM'],
-    description:
-      'Designed and developed cylang, an ahead-of-time (AoT) compiler for cynide, a language with Python-like syntax. Implemented the full pipeline: custom lexer, parser, semantic analyzer, and an LLVM-based code generation backend.',
-    github: 'https://github.com/nageshnnazare/cynide',
-    isContribution: false,
-    art: TerminalSquare,
   },
 ]
 

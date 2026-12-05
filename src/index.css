@@ -793,24 +793,28 @@ html {
   --color-primary-light: #b84d38;
   --color-accent: var(--teal);
   --color-accent-light: #668f5e;
+  --accent-ink: #a44733;
 }
 
 :root[data-accent='cyan'] {
-  --accent: #d9a14d;
-  --color-primary: #d9a14d;
-  --color-primary-light: #a97931;
+  --accent: #d49a3f;
+  --color-primary: #d49a3f;
+  --color-primary-light: #765015;
+  --accent-ink: #765015;
 }
 
 :root[data-accent='emerald'] {
-  --accent: #779c69;
-  --color-primary: #779c69;
-  --color-primary-light: #57754b;
+  --accent: #789a64;
+  --color-primary: #789a64;
+  --color-primary-light: #49663a;
+  --accent-ink: #49663a;
 }
 
 :root[data-accent='violet'] {
-  --accent: #b184b4;
-  --color-primary: #b184b4;
-  --color-primary-light: #885c8c;
+  --accent: #a77ba9;
+  --color-primary: #a77ba9;
+  --color-primary-light: #704172;
+  --accent-ink: #704172;
 }
 
 :root[data-theme='dark'] {
@@ -828,6 +832,28 @@ html {
   --color-primary-light: #e3a18a;
   --color-accent: var(--teal);
   --color-accent-light: #b3d2a7;
+  --accent-ink: #a44733;
+}
+
+:root[data-theme='dark'][data-accent='cyan'] {
+  --accent: #d49a3f;
+  --color-primary: #d49a3f;
+  --color-primary-light: #765015;
+  --accent-ink: #765015;
+}
+
+:root[data-theme='dark'][data-accent='emerald'] {
+  --accent: #789a64;
+  --color-primary: #789a64;
+  --color-primary-light: #49663a;
+  --accent-ink: #49663a;
+}
+
+:root[data-theme='dark'][data-accent='violet'] {
+  --accent: #a77ba9;
+  --color-primary: #a77ba9;
+  --color-primary-light: #704172;
+  --accent-ink: #704172;
 }
 
 :root[data-theme='light'] {
@@ -1346,23 +1372,22 @@ button, input, textarea {
   gap: clamp(24px, 3.2vw, 42px);
 }
 
+.project-bento {
+  grid-auto-rows: 1fr;
+}
+
 .project-card {
   min-width: 0;
+  grid-column: span 6;
 }
 
-.project-card--1 {
-  grid-column: span 7;
-}
-
-.project-card--2 {
-  grid-column: span 5;
-}
-
-.project-card--3 {
-  grid-column: span 12;
+.project-card > .project-tilt {
+  height: 100%;
 }
 
 .project-surface {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
   border: 3px solid var(--ink);
@@ -1392,8 +1417,13 @@ button, input, textarea {
   --c: var(--purple);
 }
 
+.project-card--4 .card-top {
+  --c: var(--teal);
+}
+
 .card-top {
   display: flex;
+  min-height: 105px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1438,7 +1468,9 @@ button, input, textarea {
 
 .project-art {
   display: grid;
+  height: 148px;
   min-height: 148px;
+  flex: none;
   place-items: center;
   border-bottom: 3px solid var(--ink);
   color: var(--ink);
@@ -1454,6 +1486,10 @@ button, input, textarea {
 
 .project-art--3 {
   background: var(--orange);
+}
+
+.project-art--4 {
+  background: var(--coral);
 }
 
 .project-art svg {
@@ -1554,7 +1590,7 @@ button, input, textarea {
 
 .about-card .title {
   margin-bottom: 2px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .about-card p {
@@ -1570,6 +1606,12 @@ button, input, textarea {
   border-radius: 14px;
   background: var(--paper);
   box-shadow: 3px 3px 0 var(--ink);
+}
+
+.stat-value {
+  color: var(--accent-ink);
+  font-size: 1.5rem;
+  font-weight: 900;
 }
 
 .about-grid > :first-child {
@@ -1588,20 +1630,43 @@ button, input, textarea {
 }
 
 .about-grid .terminal-titlebar {
-  background: var(--white);
+  background: #f0e5cf;
   border-bottom: 3px solid var(--ink);
 }
 
-.about-grid .terminal-output-text {
-  color: var(--green);
+:root[data-theme='light'] .about-grid .terminal-window,
+:root[data-theme='dark'] .about-grid .terminal-window {
+  background: #171612;
 }
 
-.about-grid .terminal-accent {
-  color: var(--coral);
+:root[data-theme='light'] .about-grid .terminal-titlebar,
+:root[data-theme='dark'] .about-grid .terminal-titlebar {
+  background: #f0e5cf;
 }
 
-.about-grid .terminal-cursor {
-  background: var(--green);
+:root[data-theme='light'] .about-grid .terminal-prompt-text,
+:root[data-theme='dark'] .about-grid .terminal-prompt-text {
+  color: #17130f;
+}
+
+:root[data-theme='light'] .about-grid .terminal-output-text,
+:root[data-theme='dark'] .about-grid .terminal-output-text {
+  color: #c6e586;
+}
+
+:root[data-theme='light'] .about-grid .terminal-input-text,
+:root[data-theme='dark'] .about-grid .terminal-input-text {
+  color: #fff3df;
+}
+
+:root[data-theme='light'] .about-grid .terminal-accent,
+:root[data-theme='dark'] .about-grid .terminal-accent {
+  color: #ff9e80;
+}
+
+:root[data-theme='light'] .about-grid .terminal-cursor,
+:root[data-theme='dark'] .about-grid .terminal-cursor {
+  background: #c6e586;
 }
 
 .timeline-card,
@@ -1836,6 +1901,15 @@ color: var(--ink);
 
   .bento > * {
     grid-column: auto !important;
+  }
+
+  .project-bento {
+    grid-auto-rows: auto;
+  }
+
+  .project-card > .project-tilt,
+  .project-surface {
+    height: auto;
   }
 
   .site-section .grid-cols-1.lg\:grid-cols-2 {
