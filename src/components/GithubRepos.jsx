@@ -68,11 +68,11 @@ export default function GithubRepos() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="repo-summary-badge repo-summary-badge--hosted">
+                <span className="repo-summary-badge-dot" />
                 {hostedCount} Hosted Interactive Sites
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary-light border border-primary/20">
+              <span className="repo-summary-badge repo-summary-badge--total">
                 {reposData.length} Total Repositories
               </span>
             </div>
@@ -101,7 +101,7 @@ export default function GithubRepos() {
             ) : (
               <>
                 <Sparkles size={18} className="text-primary-light" />
-                <span>Explore Knowledge Base ({reposData.length})</span>
+                <span>Explore</span>
                 <ChevronDown size={18} />
               </>
             )}
