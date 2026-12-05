@@ -1260,6 +1260,15 @@ button, input, textarea {
   height: 20px;
 }
 
+.social .social-mascot {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .hero-art {
   position: relative;
   display: grid;
@@ -1300,15 +1309,20 @@ button, input, textarea {
 
 .mascot {
   width: min(100%, 430px);
+  aspect-ratio: 1;
   transform: rotate(3deg);
-  border-radius: 20%;
+  overflow: hidden;
+  border-radius: 50%;
   background: transparent;
   box-shadow: 12px 12px 0 var(--ink);
 }
 
 .mascot img {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .site-section {
@@ -1818,6 +1832,15 @@ color: var(--ink);
   text-decoration-color: var(--white);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+.footer-link .social-mascot {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .footer-link:hover {

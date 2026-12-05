@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { GraduationCap, ChevronDown } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './Icons'
+import { GithubIcon } from './Icons'
 
 export default function Hero() {
   return (
@@ -46,10 +46,11 @@ export default function Hero() {
             aria-label="Social profiles"
           >
             {[
-              { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
+              { mascot: '/linkedin-mascot.png', href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
               { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
               { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
-            ].map(({ icon: Icon, href, label }) => (
+              { mascot: '/discord-mascot.png', href: 'https://discord.com/users/876502292604518480', label: 'Discord · ncubed.' },
+            ].map(({ icon: Icon, mascot, href, label }) => (
               <motion.a
                 key={label}
                 href={href}
@@ -60,7 +61,11 @@ export default function Hero() {
                 whileTap={{ y: 2 }}
                 aria-label={label}
               >
-                <Icon size={20} />
+                {mascot ? (
+                  <img className="social-mascot" src={mascot} alt="" width="32" height="32" />
+                ) : (
+                  <Icon size={20} />
+                )}
                 <span>{label}</span>
               </motion.a>
             ))}
@@ -76,10 +81,10 @@ export default function Hero() {
           <p className="bubble">Works on my machine!</p>
           <div className="mascot">
             <img
-              src="/nagesh-mascot.png"
-              alt="Nagesh's mascot working at a laptop"
-              width="567"
-              height="570"
+              src="/hero-mascot.png"
+              alt="Nagesh wearing headphones and programming at his laptop"
+              width="480"
+              height="480"
               fetchPriority="high"
               decoding="async"
             />
