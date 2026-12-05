@@ -15,10 +15,10 @@ export default function SectionWrapper({ id, title, children, className = '', ti
       )}
       <div className="wrap section-inner">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 28, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, ease: [0.2, 0.9, 0.3, 1.25] }}
           className="section-head"
         >
           <div className="flex items-center gap-4">

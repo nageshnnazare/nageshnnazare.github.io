@@ -68,7 +68,7 @@ export default function About() {
             I build and optimize <span className="text-primary-light font-semibold">high-performance systems software</span> at
             scale — from compiler internals to real-time embedded control.
           </p>
-          <p className="text-gray-400 leading-relaxed">
+          <p className="text-gray-400 leading-relaxed about-summary">
             R&D Software Engineer with 8 years of experience in low-level systems programming,
             high-performance computing, and hardware-software co-design. Currently at Synopsys,
             working on Design Compiler & Fusion Compiler.

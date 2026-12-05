@@ -9,7 +9,7 @@ const navLinks = [
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'Certifications', href: '#certifications', id: 'certifications' },
   { name: 'Projects', href: '#projects', id: 'projects' },
-  { name: 'Git Repos', href: '#repos', id: 'repos' },
+  { name: 'Repos', href: '#repos', id: 'repos' },
   { name: 'Publications', href: '#publications', id: 'publications' },
   { name: 'Contact', href: '#contact', id: 'contact', cta: true },
 ]

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, ChevronDown, Gamepad2 } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './Icons'
+import { GraduationCap, ChevronDown } from 'lucide-react'
+import { DiscordIcon, GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Hero() {
   return (
@@ -49,21 +49,19 @@ export default function Hero() {
               { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
               { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
               { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
-              { icon: Gamepad2, href: 'https://discord.com/users/876502292604518480', label: 'Discord' },
+              { icon: DiscordIcon, href: 'https://discord.com/users/876502292604518480', label: 'Discord' },
             ].map(({ icon: Icon, href, label }) => (
-              <motion.a
+              <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social"
-                whileHover={{ y: -2 }}
-                whileTap={{ y: 2 }}
                 aria-label={label}
               >
                 <Icon size={20} aria-hidden="true" />
                 <span>{label}</span>
-              </motion.a>
+              </a>
             ))}
           </motion.div>
         </div>

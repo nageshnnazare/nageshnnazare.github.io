@@ -62,10 +62,10 @@ export default function Projects() {
           <motion.div
             key={project.title}
             className={`project-card project-card--${idx + 1}`}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 28, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
+            transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.2, 0.9, 0.3, 1.25] }}
           >
             <TiltCard className="project-tilt" tiltIntensity={0}>
               <article className="group card project-surface">
