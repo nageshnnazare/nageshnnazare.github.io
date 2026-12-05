@@ -1309,20 +1309,15 @@ button, input, textarea {
 
 .mascot {
   width: min(100%, 430px);
-  aspect-ratio: 1;
   transform: rotate(3deg);
-  overflow: hidden;
-  border-radius: 50%;
   background: transparent;
-  box-shadow: 12px 12px 0 var(--ink);
 }
 
 .mascot img {
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+  height: auto;
+  filter: drop-shadow(8px 8px 0 var(--ink));
 }
 
 .site-section {
@@ -1887,40 +1882,6 @@ color: var(--ink);
   font-weight: 700;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-link {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  gap: 7px;
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--white);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.footer-link .social-mascot {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.footer-link:hover {
-  color: var(--white);
-}
-
 .site-footer .glass-button {
   border: 3px solid var(--white);
   background: var(--accent);
@@ -2039,7 +2000,6 @@ color: var(--ink);
 
   .mascot {
     width: min(78%, 300px);
-    box-shadow: 9px 9px 0 var(--ink);
   }
 
   .cta-row .btn {
