@@ -16,9 +16,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="mask-icon" href="/favicon.svg" color="#6366f1" />
+  <link rel="mask-icon" href="/favicon.svg" color="#d8f36a" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#050510" />
+  <meta name="theme-color" content="#11140f" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -63,7 +63,7 @@
         var t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
         document.documentElement.dataset.theme = t
         var meta = document.querySelector('meta[name="theme-color"]')
-        if (meta) meta.setAttribute('content', t === 'light' ? '#e9edfb' : '#050510')
+        if (meta) meta.setAttribute('content', t === 'light' ? '#f4f1e7' : '#11140f')
         var a = localStorage.getItem('accent')
         if (a) document.documentElement.dataset.accent = a
       } catch (e) { }

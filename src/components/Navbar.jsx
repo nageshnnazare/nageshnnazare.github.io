@@ -28,11 +28,12 @@ export default function Navbar({ scrollY, activeId }) {
       <div className={`glass-nav max-w-6xl mx-auto rounded-full ${isScrolled ? 'glass-nav--scrolled' : ''}`}>
         <div className="px-4 sm:px-6">
           <div className="flex items-center justify-between h-14">
-            <a href="#" aria-label="Home" className="flex items-center pr-2 text-primary-light">
+            <a href="#" aria-label="Nagesh N Nazare, home" className="navbar-brand flex items-center pr-2 text-primary-light">
               <Logo size={48} />
+              <span className="navbar-brand-name">Nagesh N Nazare</span>
             </a>
 
-            <div className="hidden md:flex items-center gap-0.5">
+            <div className="hidden lg:flex items-center gap-0.5">
               {navLinks.map((link) => {
                 const active = activeId === link.id
                 return (
@@ -52,7 +53,7 @@ export default function Navbar({ scrollY, activeId }) {
               })}
             </div>
 
-            <div className="hidden md:flex items-center pl-3 ml-1 border-l border-white/10">
+            <div className="hidden lg:flex items-center pl-3 ml-1 border-l border-white/10">
               <ThemeToggle />
             </div>
 
@@ -60,7 +61,7 @@ export default function Navbar({ scrollY, activeId }) {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
-              className="md:hidden text-gray-200 hover:text-white p-1.5 rounded-full hover:bg-white/[0.08] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="lg:hidden text-gray-200 hover:text-white p-1.5 rounded-full hover:bg-white/[0.08] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -75,7 +76,7 @@ export default function Navbar({ scrollY, activeId }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="glass-nav glass-nav--scrolled md:hidden mt-2 max-w-6xl mx-auto rounded-3xl overflow-hidden"
+            className="glass-nav glass-nav--scrolled lg:hidden mt-2 max-w-6xl mx-auto rounded-3xl overflow-hidden"
           >
             <div className="px-4 py-3 space-y-1">
               {navLinks.map((link) => {

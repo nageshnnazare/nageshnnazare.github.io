@@ -20,7 +20,7 @@ export function setTheme(theme) {
     /* ignore private-mode storage errors */
   }
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', t === 'light' ? '#e9edfb' : '#050510')
+  if (meta) meta.setAttribute('content', t === 'light' ? '#f4f1e7' : '#11140f')
   listeners.forEach((l) => l())
 }
 

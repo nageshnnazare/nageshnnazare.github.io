@@ -74,10 +74,10 @@ export default function About() {
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[
-              { value: '8+', label: 'Years Experience', color: 'from-indigo-400 to-purple-400' },
-              { value: '50+', label: 'Customer Escalations', color: 'from-cyan-400 to-blue-400' },
-              { value: '5', label: 'Papers Published', color: 'from-emerald-400 to-teal-400' },
-              { value: '20+', label: 'Features Shipped', color: 'from-orange-400 to-rose-400' },
+              { value: '8+', label: 'Years Experience', color: 'from-lime-300 to-yellow-300' },
+              { value: '50+', label: 'Customer Escalations', color: 'from-orange-300 to-rose-300' },
+              { value: '5', label: 'Papers Published', color: 'from-emerald-300 to-lime-300' },
+              { value: '20+', label: 'Features Shipped', color: 'from-amber-300 to-orange-300' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

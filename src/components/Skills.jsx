@@ -6,22 +6,22 @@ const skillCategories = [
   {
     title: 'Languages & Scripting',
     skills: ['C', 'C++11/14/17', 'CUDA', 'x86 Assembly', 'Python', 'Verilog', 'Tcl', 'Bash/Shell', 'Make', 'CMake'],
-    color: 'from-indigo-500 to-purple-500',
+    color: 'from-lime-300 to-yellow-300',
   },
   {
     title: 'Concurrency & Frameworks',
     skills: ['POSIX Threads (pthreads)', 'Intel TBB', 'STL', 'ROCm/HIP'],
-    color: 'from-cyan-500 to-blue-500',
+    color: 'from-amber-300 to-orange-400',
   },
   {
     title: 'Debugging & Analysis',
     skills: ['GDB/UDB', 'Valgrind', 'AddressSanitizer', 'ThreadSanitizer', 'Coverity', 'perf'],
-    color: 'from-emerald-500 to-teal-500',
+    color: 'from-emerald-300 to-lime-300',
   },
   {
     title: 'Tools & Version Control',
     skills: ['Git', 'Perforce', 'LLVM Infrastructure', 'ETS/Oracle Profiler', 'Jira', 'VSCode', 'Cursor'],
-    color: 'from-orange-500 to-rose-500',
+    color: 'from-orange-300 to-rose-300',
   },
 ]
 

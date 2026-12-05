@@ -137,10 +137,10 @@ function Particles() {
 
                 if (alpha < 0.01) discard;
 
-                vec3 black = vec3(0.08, 0.08, 0.1);
-                vec3 cBlue = vec3(0.26, 0.52, 0.96);
-                vec3 cRed = vec3(0.92, 0.26, 0.21);
-                vec3 cYellow = vec3(0.98, 0.73, 0.01);
+                vec3 black = vec3(0.08, 0.09, 0.06);
+                vec3 cBlue = vec3(0.72, 0.88, 0.3);
+                vec3 cRed = vec3(0.95, 0.49, 0.32);
+                vec3 cYellow = vec3(0.96, 0.78, 0.36);
 
                 float t = uTime * 1.2;
 
