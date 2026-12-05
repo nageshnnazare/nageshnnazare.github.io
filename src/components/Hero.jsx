@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, ChevronDown, MessageCircle } from 'lucide-react'
+import { GraduationCap, ChevronDown, Gamepad2 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Hero() {
@@ -49,7 +49,7 @@ export default function Hero() {
               { icon: LinkedinIcon, href: 'https://linkedin.com/in/nagesh-n-nazare/', label: 'LinkedIn' },
               { icon: GithubIcon, href: 'https://github.com/nageshnnazare', label: 'GitHub' },
               { icon: GraduationCap, href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en', label: 'Scholar' },
-              { icon: MessageCircle, href: 'https://discord.com/users/876502292604518480', label: 'Discord · ncubed.' },
+              { icon: Gamepad2, href: 'https://discord.com/users/876502292604518480', label: 'Discord' },
             ].map(({ icon: Icon, href, label }) => (
               <motion.a
                 key={label}

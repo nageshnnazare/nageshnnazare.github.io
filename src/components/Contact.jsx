@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
-import { Send, CheckCircle, AlertCircle } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle, GraduationCap } from 'lucide-react'
 
 const contactLinks = [
   {
@@ -21,6 +21,12 @@ const contactLinks = [
     label: 'GitHub',
     href: 'https://github.com/nageshnnazare',
     image: '/github-mascot.png',
+    external: true,
+  },
+  {
+    label: 'Google Scholar',
+    href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en',
+    icon: GraduationCap,
     external: true,
   },
   {
@@ -63,7 +69,12 @@ export default function Contact() {
   }
 
   return (
-    <SectionWrapper id="contact" title="Get in Touch">
+    <SectionWrapper
+      id="contact"
+      title="Get in Touch"
+      titleId="contact-title"
+      titleClassName="title--hero"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -78,11 +89,8 @@ export default function Contact() {
           <p className="text-sm text-gray-500">
             Your message will be delivered directly to me. I typically respond within 24 hours.
           </p>
-          <p className="contact-email">
-            Email me directly: <a href="mailto:nageshnnazare.official@gmail.com">nageshnnazare.official@gmail.com</a>
-          </p>
           <div className="contact-socials" role="group" aria-label="Contact and social links">
-            {contactLinks.map(({ label, href, image, external }) => (
+            {contactLinks.map(({ label, href, image, icon: Icon, external }) => (
               <motion.a
                 key={label}
                 href={href}
@@ -94,7 +102,11 @@ export default function Contact() {
                 whileHover={{ y: -3 }}
                 whileTap={{ y: 1 }}
               >
-                <img src={image} alt="" width="58" height="58" loading="lazy" decoding="async" />
+                {image ? (
+                  <img src={image} alt="" width="68" height="68" loading="lazy" decoding="async" />
+                ) : (
+                  <Icon size={34} aria-hidden="true" />
+                )}
               </motion.a>
             ))}
           </div>

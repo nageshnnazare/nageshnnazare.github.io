@@ -32,7 +32,7 @@ const awards = [
 
 export default function Awards() {
   return (
-    <SectionWrapper id="awards" title="Awards & Achievements">
+    <SectionWrapper id="awards" title="Awards & Achievements" className="awards-section section--accent">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {awards.map((award, idx) => (
           <motion.div

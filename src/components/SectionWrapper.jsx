@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
 
-export default function SectionWrapper({ id, title, children, className = '' }) {
+export default function SectionWrapper({ id, title, children, className = '', titleId, titleClassName = '' }) {
   const tone = id === 'about' ? 'section--accent' : id === 'contact' ? 'section--blue' : 'section--paper'
+  const resolvedTitleId = titleId || `${id}-heading`
 
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={`site-section ${tone} ${className}`}>
+    <section id={id} aria-labelledby={resolvedTitleId} className={`site-section ${tone} ${className}`}>
       {id === 'contact' && (
         <svg className="waves contact-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
           <path fill="#e99a68" d="M0 0H1440V470C1210 510 1010 430 760 460S280 510 0 470Z" />
@@ -21,7 +22,10 @@ export default function SectionWrapper({ id, title, children, className = '' }) 
           className="section-head"
         >
           <div className="flex items-center gap-4">
-            <h2 id={`${id}-heading`} className="title title--section section-title">
+            <h2
+              id={resolvedTitleId}
+              className={['title', 'title--section', 'section-title', titleClassName].filter(Boolean).join(' ')}
+            >
               <span className="section-title-text">
                 {title}
               </span>
