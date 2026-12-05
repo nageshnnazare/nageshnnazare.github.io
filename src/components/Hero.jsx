@@ -6,9 +6,9 @@ export default function Hero() {
   return (
     <section className="hero-section" id="top" aria-labelledby="hero-title">
       <svg className="waves" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
-        <path fill="#e99a68" d="M0 0H1440V575C1210 620 1010 530 760 566S280 626 0 580Z" />
-        <path fill="#df895d" d="M0 0H1440V405C1210 450 1010 372 760 408S280 466 0 420Z" />
-        <path fill="#d77b55" d="M0 0H1440V238C1210 280 1010 208 760 240S280 296 0 252Z" />
+        <path fill="var(--hero-wave-1)" d="M0 0H1440V575C1210 620 1010 530 760 566S280 626 0 580Z" />
+        <path fill="var(--hero-wave-2)" d="M0 0H1440V405C1210 450 1010 372 760 408S280 466 0 420Z" />
+        <path fill="var(--hero-wave-3)" d="M0 0H1440V238C1210 280 1010 208 760 240S280 296 0 252Z" />
       </svg>
 
       <div className="wrap hero-grid">
