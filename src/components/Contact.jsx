@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
-import { Send, CheckCircle, AlertCircle, GraduationCap } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 
 const contactLinks = [
   {
@@ -26,7 +26,7 @@ const contactLinks = [
   {
     label: 'Google Scholar',
     href: 'https://scholar.google.com/citations?user=KDOJ2IAAAAAJ&hl=en',
-    icon: GraduationCap,
+    image: '/google-scholar-mascot.png',
     external: true,
   },
   {
@@ -90,7 +90,7 @@ export default function Contact() {
             Your message will be delivered directly to me. I typically respond within 24 hours.
           </p>
           <div className="contact-socials" role="group" aria-label="Contact and social links">
-            {contactLinks.map(({ label, href, image, icon: Icon, external }) => (
+            {contactLinks.map(({ label, href, image, external }) => (
               <motion.a
                 key={label}
                 href={href}
@@ -102,11 +102,7 @@ export default function Contact() {
                 whileHover={{ y: -3 }}
                 whileTap={{ y: 1 }}
               >
-                {image ? (
-                  <img src={image} alt="" width="68" height="68" loading="lazy" decoding="async" />
-                ) : (
-                  <Icon size={34} aria-hidden="true" />
-                )}
+                <img src={image} alt="" width="68" height="68" loading="lazy" decoding="async" />
               </motion.a>
             ))}
           </div>

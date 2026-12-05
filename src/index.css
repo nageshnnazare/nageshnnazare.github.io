@@ -1343,7 +1343,7 @@ button, input, textarea {
 
 .site-section {
   position: relative;
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: clamp(32px, 4vw, 56px);
 }
 
 .section--paper {
@@ -1355,12 +1355,12 @@ button, input, textarea {
 }
 
 #about.site-section {
-  padding-block-end: clamp(32px, 4vw, 48px);
+  padding-block-end: clamp(20px, 2.5vw, 32px);
   border-bottom: 0;
 }
 
 .awards-section {
-  padding-block-start: clamp(32px, 4vw, 48px);
+  padding-block-start: clamp(20px, 2.5vw, 32px);
   border-bottom: 0;
 }
 
