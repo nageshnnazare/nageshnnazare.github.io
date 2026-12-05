@@ -21,7 +21,7 @@ export default function Hero() {
             id="hero-title"
           >
             <span className="hero-greeting">Hi, I&rsquo;m</span>
-            <span className="hero-name">Nagesh N<br />Nazare<span className="hero-title-mark">!</span></span>
+            <span className="hero-name">Nagesh<span className="hero-title-mark">!</span></span>
           </motion.h1>
 
           <motion.p

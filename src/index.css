@@ -971,12 +971,14 @@ button, input, textarea {
   overflow: hidden;
   border: 3px solid var(--ink);
   border-radius: 50%;
-  background: var(--white);
+  background: var(--coral);
 }
 
-.brand-mark svg {
-  width: 34px;
-  height: 34px;
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 .brand > span:last-child {
@@ -1121,6 +1123,10 @@ button, input, textarea {
   line-height: .91;
   -webkit-text-stroke-width: 5px;
   text-shadow: 8px 8px 0 var(--ink);
+}
+
+.title--section {
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .hero-greeting,
@@ -1320,7 +1326,6 @@ button, input, textarea {
 .site-section {
   position: relative;
   padding-block: clamp(56px, 8vw, 104px);
-  border-bottom: 4px solid var(--ink);
 }
 
 .section--paper {
@@ -1363,7 +1368,7 @@ button, input, textarea {
 }
 
 .section-title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
 }
 
 .section-title.title--hero {
@@ -1429,19 +1434,19 @@ button, input, textarea {
 }
 
 .project-card--1 .card-top {
-  --c: var(--coral);
+  --c: #add8d1;
 }
 
 .project-card--2 .card-top {
-  --c: var(--green);
+  --c: #b8c5ed;
 }
 
 .project-card--3 .card-top {
-  --c: var(--purple);
+  --c: #d3c0e8;
 }
 
 .project-card--4 .card-top {
-  --c: var(--teal);
+  --c: #a9d8e8;
 }
 
 .card-top {
@@ -1535,6 +1540,7 @@ button, input, textarea {
 
 .card-body p {
   max-width: 48em;
+  min-height: 3.2em;
 }
 
 .project-highlights {
@@ -1616,6 +1622,10 @@ button, input, textarea {
   color: var(--accent-ink);
 }
 
+.timeline-rail {
+  background: var(--ink);
+}
+
 .about-card p {
   color: var(--ink);
 }
@@ -1635,6 +1645,68 @@ button, input, textarea {
   color: var(--accent-ink);
   font-size: 1.5rem;
   font-weight: 900;
+}
+
+.publication-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.publication-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: translate .15s, box-shadow .15s;
+}
+
+.publication-card:hover {
+  translate: -3px -3px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.publication-icon {
+  color: var(--ink);
+}
+
+.publication-copy {
+  width: 100%;
+}
+
+.publication-copy h4 {
+  padding-right: 28px;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.publication-copy p {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  color: #574e42;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+}
+
+.publication-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--ink);
 }
 
 .about-grid > :first-child {
@@ -1987,6 +2059,12 @@ color: var(--ink);
 
   .site-section .grid-cols-1.lg\:grid-cols-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .publication-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

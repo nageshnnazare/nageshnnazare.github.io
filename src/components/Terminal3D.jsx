@@ -44,7 +44,7 @@ const RESPONSES = {
     '24 GitHub repos & 10 interactive hosted documentation sites:',
     '• 100days-of-llvm, cuda-know-hows, cynide, gzip-knn-classifier',
     '• how-to-stl, htmler.sh, nasm-know-hows, pytorch-know-hows, recos, scorch',
-    'Explore the interactive Tutorials & Knowledge Base section on this page!',
+    'Explore the Git Repos section on this page!',
   ],
   contact: ['linkedin.com/in/nagesh-n-nazare', 'github.com/nageshnnazare'],
   sudo: ["nice try — you don't have permission to do that :)"],

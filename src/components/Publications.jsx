@@ -28,7 +28,7 @@ const publications = [
 export default function Publications() {
   return (
     <SectionWrapper id="publications" title="Published Work">
-      <div className="space-y-4">
+      <div className="publication-grid">
         {publications.map((pub, idx) => (
           <motion.a
             key={pub.title}
@@ -40,16 +40,16 @@ export default function Publications() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: idx * 0.1 }}
             whileHover={{ y: -2 }}
-            className="group flex items-start gap-4 p-5 rounded-2xl card hover:border-primary/30 transition-all"
+            className="publication-card group"
           >
-            <FileText className="text-primary-light shrink-0 mt-0.5 group-hover:scale-110 transition-transform" size={20} />
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-medium text-white group-hover:text-primary-light transition-colors leading-snug">
+            <FileText className="publication-icon group-hover:scale-110 transition-transform" size={22} />
+            <div className="publication-copy">
+              <h4>
                 {pub.title}
               </h4>
-              <p className="text-xs text-gray-500 mt-1 font-mono">{pub.venue}</p>
+              <p>{pub.venue}</p>
             </div>
-            <ExternalLink className="text-gray-600 group-hover:text-primary-light shrink-0 transition-colors mt-0.5" size={16} />
+            <ExternalLink className="publication-arrow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" size={16} />
           </motion.a>
         ))}
       </div>

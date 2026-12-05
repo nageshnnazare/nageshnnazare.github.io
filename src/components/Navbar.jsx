@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
@@ -10,7 +9,7 @@ const navLinks = [
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'Certifications', href: '#certifications', id: 'certifications' },
   { name: 'Projects', href: '#projects', id: 'projects' },
-  { name: 'Tutorials', href: '#repos', id: 'repos' },
+  { name: 'Git Repos', href: '#repos', id: 'repos' },
   { name: 'Publications', href: '#publications', id: 'publications' },
   { name: 'Contact', href: '#contact', id: 'contact', cta: true },
 ]
@@ -27,7 +26,9 @@ export default function Navbar({ scrollY, activeId }) {
     >
       <nav className="wrap bar" aria-label="Primary navigation">
         <a href="#top" aria-label="Nagesh N Nazare, home" className="brand">
-          <span className="brand-mark"><Logo size={42} /></span>
+          <span className="brand-mark">
+            <img src="/brand-mascot.png" alt="" aria-hidden="true" />
+          </span>
           <span>Nagesh N Nazare</span>
         </a>
 

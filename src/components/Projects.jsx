@@ -9,7 +9,7 @@ const projects = [
     title: 'Scorch',
     tech: ['C++20', 'CMake', 'Autograd', 'Neural Networks'],
     description:
-      'A lightweight, PyTorch-equivalent C++20 tensor library and dynamic automatic differentiation (autograd) engine.',
+      'A lightweight C++20 tensor library with PyTorch-style operations and dynamic reverse-mode automatic differentiation.',
     highlights: [
       'Dynamic reverse-mode autograd with tensor->backward()',
       'PyTorch-style neural-network layers and optimizers',
@@ -23,7 +23,7 @@ const projects = [
     title: 'cynide',
     tech: ['C++', 'LLVM'],
     description:
-      'Designed and developed cylang, an ahead-of-time (AoT) compiler for cynide, a language with Python-like syntax. Implemented the full pipeline: custom lexer, parser, semantic analyzer, and an LLVM-based code generation backend.',
+      'An ahead-of-time compiler for Python-like cynide, with custom lexing, parsing, semantic analysis, and LLVM code generation.',
     github: 'https://github.com/nageshnnazare/cynide',
     isContribution: false,
     art: TerminalSquare,
@@ -32,7 +32,7 @@ const projects = [
     title: 'Gzip Text Classifier (k-NN + NCD)',
     tech: ['C++17', 'zlib', 'k-NN', 'Python', 'GitHub Actions'],
     description:
-      'Ultralightweight, parameter-free text classifier using DEFLATE compression and Normalized Compression Distance, after Jiang et al. 2022 ("Less is More").',
+      'A training-free classifier using DEFLATE compression and normalized compression distance to compare text documents.',
     highlights: [
       'Raw-DEFLATE streams + empty-string calibration for accurate short-text distances',
       'Multi-threaded C++17 evaluation across all cores',
@@ -47,7 +47,7 @@ const projects = [
     title: 'LLVM Debugger (lldb)',
     tech: ['C++', 'LLVM'],
     description:
-      'Designed and integrated a dedicated console pane in the LLDB (LLVM) debugger, enabling real-time capture and logging of stdout/stderr streams for improved visibility.',
+      'Added a dedicated LLDB console pane to capture and log stdout and stderr in real time, improving debugging visibility.',
     github: 'https://github.com/llvm/llvm-project/pull/177160',
     isContribution: true,
     art: Bug,

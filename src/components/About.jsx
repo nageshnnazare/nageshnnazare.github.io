@@ -98,7 +98,7 @@ export default function About() {
 
       {/* Timeline */}
       <div className="relative mt-16">
-        <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-transparent rounded-full" />
+        <div className="timeline-rail absolute left-4 md:left-8 top-0 bottom-0 w-0.5 rounded-full" />
 
         <div className="space-y-8">
           {timeline.map((exp, idx) => (

@@ -6,7 +6,7 @@
   "scope": "/",
   "display": "standalone",
   "background_color": "#fffdf6",
-  "theme_color": "#dd755b",
+  "theme_color": "#e88b79",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/favicon-32.png", "type": "image/png", "sizes": "32x32" },

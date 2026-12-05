@@ -56,7 +56,7 @@ export default function GithubRepos() {
   }, [selectedCategory, searchQuery])
 
   return (
-    <SectionWrapper id="repos" title="Tutorials & Knowledge Base">
+    <SectionWrapper id="repos" title="Git Repos">
       {/* Collapsed / Toggle Trigger Banner */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
