@@ -1683,6 +1683,31 @@ button, input, textarea {
   background: #c6e586;
 }
 
+.experience-entry {
+  color: var(--ink);
+}
+
+.experience-entry h3,
+.experience-entry p,
+.experience-entry li {
+  color: var(--ink);
+}
+
+.experience-entry .text-gray-500,
+.experience-entry .text-accent,
+.experience-entry .text-primary {
+  color: var(--accent-ink);
+}
+
+.skill-category-title {
+  margin-bottom: 1rem;
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
 .timeline-card,
 .card-strong {
   border: 3px solid var(--ink);
@@ -1790,6 +1815,55 @@ color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   color: var(--ink);
   font-weight: 700;
+}
+
+.contact-email {
+  color: var(--white);
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-email a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.contact-social-link {
+  display: inline-grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: box-shadow .15s;
+}
+
+.contact-social-link img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-social-link:hover {
+  box-shadow: 4px 7px 0 var(--ink);
+}
+
+.contact-social-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
 }
 
 .site-footer {

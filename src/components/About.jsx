@@ -115,7 +115,7 @@ export default function About() {
               </div>
 
               <TiltCard className="rounded-3xl" tiltIntensity={5} glare>
-                <div className="p-5 sm:p-6 rounded-3xl card-strong group">
+                <div className="p-5 sm:p-6 rounded-3xl card-strong group experience-entry">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                     <div>
                       <h3 className="text-lg font-bold text-white">{exp.company}</h3>

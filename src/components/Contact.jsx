@@ -4,6 +4,33 @@ import SectionWrapper from './SectionWrapper'
 import TiltCard from './TiltCard'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 
+const contactLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/nagesh-n-nazare/',
+    image: '/linkedin-mascot.png',
+    external: true,
+  },
+  {
+    label: 'Discord: ncubed.',
+    href: 'https://discord.com/users/876502292604518480',
+    image: '/discord-mascot.png',
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/nageshnnazare',
+    image: '/github-mascot.png',
+    external: true,
+  },
+  {
+    label: 'Email nageshnnazare.official@gmail.com',
+    href: 'mailto:nageshnnazare.official@gmail.com',
+    image: '/gmail-mascot.png',
+    external: false,
+  },
+]
+
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
@@ -51,6 +78,26 @@ export default function Contact() {
           <p className="text-sm text-gray-500">
             Your message will be delivered directly to me. I typically respond within 24 hours.
           </p>
+          <p className="contact-email">
+            Email me directly: <a href="mailto:nageshnnazare.official@gmail.com">nageshnnazare.official@gmail.com</a>
+          </p>
+          <div className="contact-socials" role="group" aria-label="Contact and social links">
+            {contactLinks.map(({ label, href, image, external }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                className="contact-social-link"
+                aria-label={label}
+                title={label}
+                whileHover={{ y: -3 }}
+                whileTap={{ y: 1 }}
+              >
+                <img src={image} alt="" width="58" height="58" loading="lazy" decoding="async" />
+              </motion.a>
+            ))}
+          </div>
         </motion.div>
 
         <motion.div
