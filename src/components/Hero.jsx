@@ -1,8 +1,62 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { GraduationCap, ChevronDown } from 'lucide-react'
 import { DiscordIcon, GithubIcon, LinkedinIcon } from './Icons'
 
+const BUBBLE_QUOTES = [
+  'Works on my machine!',
+  'Not a bug, a feature!',
+  'Just one more commit.',
+  'It works locally.',
+  'Try clearing the cache.',
+  "Let's refactor later.",
+  "It's always DNS.",
+]
+
 export default function Hero() {
+  const [bubbleText, setBubbleText] = useState(BUBBLE_QUOTES[0])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let quoteIndex = 0
+    let charIndex = BUBBLE_QUOTES[0].length
+    let deleting = true
+    let timer
+
+    const tick = () => {
+      const quote = BUBBLE_QUOTES[quoteIndex]
+
+      if (deleting) {
+        charIndex -= 1
+        setBubbleText(quote.slice(0, charIndex))
+
+        if (charIndex === 0) {
+          quoteIndex = (quoteIndex + 1) % BUBBLE_QUOTES.length
+          deleting = false
+          timer = window.setTimeout(tick, 250)
+        } else {
+          timer = window.setTimeout(tick, 28)
+        }
+        return
+      }
+
+      const nextQuote = BUBBLE_QUOTES[quoteIndex]
+      charIndex += 1
+      setBubbleText(nextQuote.slice(0, charIndex))
+
+      if (charIndex === nextQuote.length) {
+        deleting = true
+        timer = window.setTimeout(tick, 1600)
+      } else {
+        timer = window.setTimeout(tick, 48)
+      }
+    }
+
+    timer = window.setTimeout(tick, 1800)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <section className="hero-section" id="top" aria-labelledby="hero-title">
       <svg className="waves" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
@@ -72,7 +126,10 @@ export default function Hero() {
           transition={{ delay: 0.15, duration: 0.9, ease: 'easeOut' }}
           className="hero-art"
         >
-          <p className="bubble">Works on my machine!</p>
+          <p className="bubble">
+            <span>{bubbleText}</span>
+            <span className="bubble-caret" aria-hidden="true" />
+          </p>
           <div className="mascot">
             <img
               src="/hero-mascot.png"
