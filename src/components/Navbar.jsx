@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
   { name: 'About', href: '#about', id: 'about' },
-  { name: 'Awards', href: '#awards', id: 'awards' },
+  // { name: 'Awards', href: '#awards', id: 'awards' },
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'Certifications', href: '#certifications', id: 'certifications' },
   { name: 'Projects', href: '#projects', id: 'projects' },
