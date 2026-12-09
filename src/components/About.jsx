@@ -10,10 +10,10 @@ const timeline = [
     tech: 'C/C++ • Tcl • Python',
     period: 'Sep 2022 — Present',
     highlights: [
-      'Re-architected the Timer Update Algorithm with multi-threaded, lock-free data structures — 25%+ turnaround-time boost on 16-core platforms',
-      'Eliminated critical bottlenecks in the Attribute System — 15%+ turnaround-time speedup on 16-core platforms',
-      'Architected a policy-driven Early Design framework to auto-detect and resolve dirty timing constraints, accelerating flow convergence',
-      '20+ feature enhancements shipped and 50+ critical customer escalations resolved — data races, memory leaks, non-determinism, use-after-free',
+      // 'Re-architected the Timer Update Algorithm with multi-threaded, lock-free data structures — 25%+ turnaround-time boost on 16-core platforms',
+      // 'Eliminated critical bottlenecks in the Attribute System — 15%+ turnaround-time speedup on 16-core platforms',
+      // 'Architected a policy-driven Early Design framework to auto-detect and resolve dirty timing constraints, accelerating flow convergence',
+      // '20+ feature enhancements shipped and 50+ critical customer escalations resolved — data races, memory leaks, non-determinism, use-after-free',
     ],
   },
   {
@@ -22,10 +22,10 @@ const timeline = [
     tech: 'Embedded C/C++ • Verilog • Zynq SoC',
     period: 'Oct 2018 — Aug 2022',
     highlights: [
-      "Led end-to-end development of India's first indigenous military-grade marine Satcom-on-the-Move system on Xilinx Zynq SoC",
-      'Real-time satellite tracking algorithm — 0.2% pointing accuracy under dynamic marine conditions',
-      'EtherCAT Master protocol stack for high-precision real-time motor-drive control',
-      'OpenAMIP protocol server to interface third-party satellite modems with proprietary antenna control units',
+      // "Led end-to-end development of India's first indigenous military-grade marine Satcom-on-the-Move system on Xilinx Zynq SoC",
+      // 'Real-time satellite tracking algorithm — 0.2% pointing accuracy under dynamic marine conditions',
+      // 'EtherCAT Master protocol stack for high-precision real-time motor-drive control',
+      // 'OpenAMIP protocol server to interface third-party satellite modems with proprietary antenna control units',
     ],
   },
   {
@@ -34,9 +34,9 @@ const timeline = [
     tech: 'CGPA 9.07/10 • Gold Medal',
     period: 'Sep 2014 — May 2018',
     highlights: [
-      'First Rank — awarded Gold Medal',
-      'Outstanding grade in 9 courses, Excellent in 30 (out of 46 total)',
-      '5 published papers (IEEE, Springer)',
+      // 'First Rank — awarded Gold Medal',
+      // 'Outstanding grade in 9 courses, Excellent in 30 (out of 46 total)',
+      // '5 published papers (IEEE, Springer)',
     ],
   },
   {
@@ -45,7 +45,7 @@ const timeline = [
     tech: 'C/C++ • Arduino',
     period: 'Aug — Dec 2017',
     highlights: [
-      'Cellular-based gate control prototype replacing RFID infrastructure',
+      // 'Cellular-based gate control prototype replacing RFID infrastructure',
     ],
   },
 ]
@@ -73,7 +73,7 @@ export default function About() {
             high-performance computing, and hardware-software co-design. Currently at Synopsys,
             working on Design Compiler & Fusion Compiler.
           </p>
-          <div className="grid grid-cols-2 gap-3 pt-2">
+          {/* <div className="grid grid-cols-2 gap-3 pt-2">
             {[
               { value: '8+', label: 'Years Experience' },
               { value: '50+', label: 'Customer Escalations' },
@@ -92,7 +92,7 @@ export default function About() {
                 <div className="text-[10px] text-gray-500 mt-0.5">{stat.label}</div>
               </motion.div>
             ))}
-          </div>
+          </div> */}
         </motion.div>
       </div>
 

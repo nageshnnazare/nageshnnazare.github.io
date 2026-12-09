@@ -51,7 +51,6 @@ function App() {
       <main id="main" tabIndex="-1">
         <Hero />
         <About />
-        <Awards />
         <Skills />
         <Certifications />
         <Projects />
@@ -62,6 +61,7 @@ function App() {
       <Footer />
     </div>
   )
+  // <Awards />
 }
 
 export default App
