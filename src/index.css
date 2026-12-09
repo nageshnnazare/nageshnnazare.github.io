@@ -969,12 +969,12 @@ button, input, textarea {
 
 .brand-mark {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 36px;
+  height: 36px;
   flex: none;
   place-items: center;
   overflow: hidden;
-  border: 3px solid var(--page-fg);
+  border: 2px solid var(--page-fg);
   border-radius: 50%;
   background: var(--coral);
 }
@@ -1645,12 +1645,13 @@ button, input, textarea {
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(26px, 4vw, 52px);
 }
 
 .about-card {
   display: grid;
+  align-content: center;
   gap: 16px;
   padding: clamp(22px, 3.2vw, 38px);
   border: 3px solid var(--ink);
@@ -1761,6 +1762,8 @@ button, input, textarea {
 }
 
 .about-grid > :first-child {
+  position: relative;
+  min-height: 360px;
   overflow: hidden;
   border: 3px solid var(--ink);
   border-radius: 18px;
@@ -1769,7 +1772,9 @@ button, input, textarea {
 }
 
 .about-grid .terminal-window {
-  min-height: 100%;
+  position: absolute;
+  inset: 0;
+  height: 100%;
   border: 0;
   border-radius: 15px;
   box-shadow: none;
@@ -2144,6 +2149,11 @@ color: var(--page-fg);
   .hero-grid,
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-grid .terminal-window {
+    position: static;
+    height: 380px;
   }
 
   .hero-art {

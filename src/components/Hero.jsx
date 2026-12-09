@@ -4,13 +4,35 @@ import { GraduationCap, ChevronDown } from 'lucide-react'
 import { DiscordIcon, GithubIcon, LinkedinIcon } from './Icons'
 
 const BUBBLE_QUOTES = [
-  'Works on my machine!',
   'Not a bug, a feature!',
+  "Friday deploys build character.",
+  "It's a simple change.",
+  "Segmentation fault (core dumped).", 
+  "Memory leak? More like surprise RAM caching.",
+  "1 missing semicolon. 4,000 template errors.",
+  "Code never lies, comments sometimes do.",
+  "It compiled on the first try. Now I'm scared.",
+  "void* — because types are optional.",
+  "Stack overflow? Just allocate on the heap.",
+  "Pointer to a pointer to a headache.",
+  "Out of bounds, out of luck.",
+  'Works on my machine!',
   'Just one more commit.',
+  "Manual memory management builds character.",
+  "Delete code, delete bugs.",
   'It works locally.',
   'Try clearing the cache.',
   "Let's refactor later.",
-  "It's always DNS.",
+  "I turn coffee into code.",
+  "It works, don't touch!",
+  "Ship it and pray.",
+  "Fast code, slow compile.",
+  "Real programmers manage their own heap.",
+  "printf debugging > actual debugger.",
+  "reinterpret_cast: trust me, bro.",
+  "Works with -O0, crashes with -O2.",
+  "Zero-cost abstractions, high-cost sanity.",
+  "No bounds checking, pure adrenaline."
 ]
 
 export default function Hero() {
